@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lemara Eco Camp</title>
+<meta http-equiv="refresh" content="2; url=https://lemaraecocamp.com/">
+<script>
+(function(){
+  var p = location.pathname.toLowerCase();
+  var lang = /^\/(fr)(\/|$)/.test(p) ? '/fr' : (/^\/(de)(\/|$)/.test(p) ? '/de' : '');
+  var rules = [
+    [/train|tazara|sgr/, '/blog/nyerere-selous-by-train/', true],
+    [/zanzibar/, '/blog/zanzibar-to-selous-safari/', true],
+    [/blog|post|article|news/, '/blog/'],
+    [/lemara|camp|lodge|banda|room|accommodation|stay-with/, '/camp/'],
+    [/package|stay|tour|safari|itinerar|trip-to|price|rate/, '/stays/'],
+    [/experience|activit|walking|boat|game-drive|village|culture|maasai/, '/experiences/'],
+    [/about|story|team|leepa|who-we|founder/, '/leepa/'],
+    [/contact|book|enquir|inquir|reserv/, '/plan-your-trip/'],
+    [/agent|trade|partner|b2b/, '/travel-trade/']
+  ];
+  var target = lang + '/';
+  for (var i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(p)) { target = rules[i][2] ? rules[i][1] : lang + rules[i][1]; break; }
+  }
+  location.replace('https://lemaraecocamp.com' + target);
+})();
+</script>
+</head>
+<body>
+<p>Lenguka's Travel is now <a href="https://lemaraecocamp.com/">Lemara Eco Camp</a>.</p>
+</body>
+</html>
